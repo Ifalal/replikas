@@ -13,6 +13,7 @@ let students = [];
 let currentReportCode = null;
 let activeStudent = null;
 let html5QrScanner = null;
+let urlHandled = false;
 
 function getInitials(name) {
   return name
@@ -28,6 +29,11 @@ function getDueDateLabel() {
   d.setDate(d.getDate() + 7);
   const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   return `${d.getDate()} ${months[d.getMonth()]}`;
+}
+
+function getQrUrl(code) {
+  const baseUrl = window.location.origin + window.location.pathname;
+  return `${baseUrl}?kode=${encodeURIComponent(code)}`;
 }
 
 let toastTimer = null;
@@ -52,7 +58,19 @@ onSnapshot(collection(db, "laporan_pw"), (snapshot) => {
   });
   reports.sort((a, b) => (a.no_berkas || 0) - (b.no_berkas || 0));
 
-  if (reports.length > 0 && (!currentReportCode || !reports.some((r) => r.code === currentReportCode))) {
+  const params = new URLSearchParams(window.location.search);
+  const kodeDariUrl = params.get("kode");
+
+  if (!urlHandled && kodeDariUrl && reports.some((r) => r.code === kodeDariUrl.toUpperCase())) {
+    urlHandled = true;
+    currentReportCode = kodeDariUrl.toUpperCase();
+    window.switchTab("saya");
+    window.history.replaceState({}, document.title, window.location.pathname);
+    setTimeout(() => {
+      document.getElementById("nisInput").focus();
+      notifyIsland(`Laporan terdeteksi: ${currentReportCode}`, "#34C759");
+    }, 300);
+  } else if (reports.length > 0 && (!currentReportCode || !reports.some((r) => r.code === currentReportCode))) {
     currentReportCode = reports[0].code;
   }
 
@@ -351,7 +369,7 @@ function renderPrintableQRs() {
     area.appendChild(card);
 
     new QRCode(document.getElementById(`print-qr-${rep.code}`), {
-      text: rep.code,
+      text: getQrUrl(rep.code),
       width: 96,
       height: 96
     });
@@ -441,7 +459,7 @@ window.openScannerModal = (mode) => {
     canvas.innerHTML = "";
     if (rep) {
       document.getElementById("singleQrLabel").textContent = `${rep.code} — ${rep.author}`;
-      new QRCode(canvas, { text: rep.code, width: 170, height: 170 });
+      new QRCode(canvas, { text: getQrUrl(rep.code), width: 170, height: 170 });
     }
   } else {
     title.textContent = "Scanner QR Laporan";
@@ -457,10 +475,21 @@ window.openScannerModal = (mode) => {
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 220, height: 220 } },
         (decodedText) => {
-          const kode = decodedText.trim().toUpperCase();
+          let kode = decodedText.trim();
+          if (kode.includes("kode=")) {
+            try {
+              const urlObj = new URL(kode);
+              kode = urlObj.searchParams.get("kode") || kode;
+            } catch (_) {
+              kode = kode.split("kode=")[1].split("&")[0];
+            }
+          }
+          kode = kode.toUpperCase();
+
           const exists = reports.some((r) => r.code === kode);
           if (exists) {
             selectSampleReport(kode);
+            document.getElementById("nisInput").focus();
           } else {
             notifyIsland(`QR ${kode} tidak dikenal`, "#FF3B30");
           }
