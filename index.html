@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>REPLIKAS — Sistem Peminjaman Laporan Project Work</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Inter"', 'sans-serif'],
+            mono: ['"SF Mono"', '"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ios: {
+              bg: '#F2F2F7',
+              card: '#FFFFFF',
+              grouped: '#F2F2F7',
+              blue: '#007AFF',
+              blueDark: '#0062CC',
+              green: '#34C759',
+              orange: '#FF9500',
+              red: '#FF3B30',
+              gray: '#8E8E93',
+              gray2: '#AEAEB2',
+              gray5: '#E5E5EA',
+              gray6: '#F2F2F7',
+              label: '#000000',
+              secondary: 'rgba(60, 60, 67, 0.6)',
+              tertiary: 'rgba(60, 60, 67, 0.3)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: #E5E5EA;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ios-device {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: #F2F2F7;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        padding: 20px 0;
+      }
+      .ios-device {
+        min-height: calc(100vh - 40px);
+        max-height: 900px;
+        border-radius: 52px;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 11px #1C1C1E,
+          0 0 0 13px #3A3A3C,
+          0 30px 70px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .ios-glass {
+      background: rgba(242, 242, 247, 0.84);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+    }
+
+    .ios-tab-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-top: 0.5px solid rgba(60, 60, 67, 0.16);
+    }
+
+    .ios-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    .ios-hairline {
+      border-bottom: 0.5px solid rgba(60, 60, 67, 0.12);
+    }
+
+    .ios-spring {
+      transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .ios-spring:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes iosFadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ios-view-enter {
+      animation: iosFadeSlide 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .ios-sheet-enter {
+      animation: sheetUp 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #qr-reader {
+      border: none !important;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    #qr-reader video {
+      border-radius: 18px;
+      object-fit: cover;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .ios-device { max-width: 100%; max-height: none; box-shadow: none; border-radius: 0; background: #fff; }
+      .ios-glass, .ios-tab-glass, #view-saya, #view-pinjaman, .no-print { display: none !important; }
+      #view-bantuan { display: block !important; }
+      #printableQrArea { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ios-device">
+
+    <div id="statusToast" class="pointer-events-none fixed sm:absolute top-3 left-1/2 -translate-x-1/2 z-40 opacity-0 -translate-y-2 transition-all duration-300">
+      <div class="bg-[#1C1C1E]/95 backdrop-blur-md text-white rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg">
+        <span id="toastDot" class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+        <span id="toastText" class="text-[12px] font-semibold tracking-tight whitespace-nowrap">REPLIKAS QR</span>
+      </div>
+    </div>
+
+    <div class="ios-glass sticky top-0 z-30 pt-4 pb-2.5 px-4 select-none">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-[10px] bg-gradient-to-b from-[#0A84FF] to-[#007AFF] text-white flex items-center justify-center shadow-xs">
+            <i data-lucide="qr-code" class="w-4 h-4 stroke-[2.2]"></i>
+          </div>
+          <div>
+            <h1 id="navLargeTitle" class="text-[20px] font-bold tracking-[-0.025em] text-black leading-none">
+              REPLIKAS
+            </h1>
+            <p class="text-[11px] font-medium text-ios-secondary mt-0.5">SIM-RPL</p>
+          </div>
+        </div>
+
+        <div id="rakBadge" class="inline-flex items-center gap-1.5 bg-[#34C759]/15 text-[#248A3D] px-3 py-1 rounded-full text-[12px] font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span>
+          <span id="rakText">Berkas #01</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="openScannerModal('scan')"
+        class="ios-spring mt-3 w-full bg-white/95 rounded-[14px] px-3.5 py-2.5 flex items-center justify-between shadow-[0_1px_4px_rgba(0,0,0,0.04)] text-left"
+      >
+        <div class="flex items-center gap-2.5">
+          <div class="w-6 h-6 rounded-full bg-[#007AFF]/12 text-[#007AFF] flex items-center justify-center">
+            <i data-lucide="scan-line" class="w-3.5 h-3.5 stroke-[2.4]"></i>
+          </div>
+          <span class="text-[13px] font-semibold text-[#007AFF] tracking-[-0.01em]">
+            Scan Kamera / Pilih Laporan
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span id="headerReportCode" class="font-mono text-[11.5px] font-semibold text-ios-secondary bg-[#F2F2F7] px-2.5 py-0.5 rounded-full">
+            MEMUAT...
+          </span>
+          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-ios-gray"></i>
+        </div>
+      </button>
+    </div>
+
+    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-2 pb-28">
+
+      <section id="view-saya" class="space-y-4 ios-view-enter">
+
+        <div class="ios-card p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span id="reportStatusBadge" class="inline-flex items-center gap-1.5 bg-[#34C759]/15 text-[#248A3D] px-2.5 py-1 rounded-full text-[12px] font-semibold">
+                <span id="reportStatusDot" class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span>
+                <span id="reportStatusText">Tersedia</span>
+              </span>
+
+              <span class="inline-flex items-center bg-[#F2F2F7] text-ios-secondary px-2.5 py-1 rounded-full text-[12px] font-medium">
+                Laporan Project Work
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onclick="openScannerModal('view-qr')"
+              title="Tampilkan QR Code"
+              class="ios-spring w-10 h-10 rounded-full bg-[#F2F2F7] hover:bg-[#E5E5EA] flex items-center justify-center text-[#007AFF] shrink-0"
+            >
+              <i data-lucide="qr-code" class="w-[18px] h-[18px] stroke-[2.1]"></i>
+            </button>
+          </div>
+
+          <h2 id="reportTitle" class="mt-3 text-[17px] leading-[1.32] font-bold text-black tracking-[-0.02em]">
+            Silakan unggah Excel di tab Admin QR untuk memuat data
+          </h2>
+
+          <div class="mt-3.5 bg-[#F2F2F7]/80 rounded-[16px] overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 ios-hairline">
+              <div class="flex items-center gap-2 text-ios-secondary text-[13px]">
+                <i data-lucide="user" class="w-4 h-4 text-ios-gray shrink-0"></i>
+                <span>Penulis</span>
+              </div>
+              <div class="text-right">
+                <div id="reportAuthor" class="text-[13.5px] font-semibold text-black leading-tight">-</div>
+                <div id="reportAuthorNis" class="font-mono text-[11px] text-ios-gray mt-0.5">NIS: -</div>
+              </div>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 ios-hairline">
+              <div class="flex items-center gap-2 text-ios-secondary text-[13px]">
+                <i data-lucide="user-check" class="w-4 h-4 text-ios-gray shrink-0"></i>
+                <span>Pembimbing</span>
+              </div>
+              <div id="reportMentor" class="text-[12.5px] font-semibold text-black text-right max-w-[200px] truncate">-</div>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-ios-secondary text-[13px]">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-ios-gray shrink-0"></i>
+                <span>Kelas</span>
+              </div>
+              <span id="reportMajor" class="bg-[#007AFF]/12 text-[#007AFF] text-[12px] font-semibold px-2.5 py-0.5 rounded-full">-</span>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-0.5 flex items-center justify-between text-[12px]">
+            <div class="flex items-center gap-1.5 text-[#248A3D] font-semibold">
+              <i data-lucide="shield-check" class="w-4 h-4 stroke-[2.2]"></i>
+              <span>Hardcover Fisik Terverifikasi</span>
+            </div>
+            <span id="reportCopy" class="font-mono text-[11.5px] text-ios-gray font-medium">2025 / 2026</span>
+          </div>
+        </div>
+
+        <div class="ios-card p-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-[11px] bg-[#007AFF] text-white flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-check" class="w-[18px] h-[18px] stroke-[2.2]"></i>
+            </div>
+            <div>
+              <h3 class="text-[16px] font-bold text-black tracking-[-0.015em] leading-tight">
+                Peminjaman Laporan
+              </h3>
+              <p class="text-[12px] text-ios-secondary mt-0.5">
+                Masukkan NIS atau pilih daftar siswa
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 mb-1.5 px-1 flex items-center justify-between">
+            <label for="nisInput" class="text-[11px] font-semibold tracking-[0.03em] text-ios-secondary uppercase">
+              Nomor Induk Siswa (NIS)
+            </label>
+            <button type="button" onclick="openStudentPickerModal()" class="text-[11.5px] font-semibold text-[#007AFF]">
+              Cari Nama Siswa
+            </button>
+          </div>
+
+          <div id="nisInputWrapper" class="flex items-center justify-between bg-[#F2F2F7] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/40 rounded-[14px] px-3.5 py-2.5 transition-all">
+            <div class="flex items-center gap-2.5 flex-1 min-w-0">
+              <i data-lucide="id-card" class="w-[18px] h-[18px] text-ios-gray shrink-0"></i>
+              <input
+                id="nisInput"
+                type="text"
+                inputmode="numeric"
+                maxlength="12"
+                placeholder="Ketik NIS peminjam..."
+                class="w-full bg-transparent font-mono text-[15px] font-semibold text-black placeholder:text-ios-gray2 focus:outline-none tracking-wide"
+              />
+            </div>
+
+            <div id="nisValidBadge" class="hidden inline-flex items-center gap-1 bg-white text-[#248A3D] px-2.5 py-1 rounded-full text-[11.5px] font-semibold shadow-2xs shrink-0 ml-2">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#34C759] stroke-[2.4]"></i>
+              <span>Valid</span>
+            </div>
+          </div>
+
+          <div id="manualBorrowerBox" class="hidden mt-2.5 space-y-2 bg-[#F2F2F7]/80 p-3 rounded-[14px]">
+            <p class="text-[11.5px] text-ios-secondary font-medium">NIS baru terdeteksi — lengkapi data peminjam:</p>
+            <input id="manualNameInput" type="text" placeholder="Nama Lengkap Peminjam" class="w-full bg-white rounded-[10px] px-3 py-2 text-[13.5px] font-medium focus:outline-none" />
+            <input id="manualClassInput" type="text" placeholder="Kelas (misal: XI RPL 1)" class="w-full bg-white rounded-[10px] px-3 py-2 text-[13.5px] font-medium focus:outline-none" />
+          </div>
+
+          <div
+            id="studentPreviewCard"
+            onclick="openStudentPickerModal()"
+            role="button"
+            tabindex="0"
+            class="hidden ios-spring mt-3 bg-[#F2F2F7]/85 hover:bg-[#E5E5EA]/70 rounded-[16px] p-3 flex items-center justify-between gap-2.5 cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="studentAvatar" class="w-10 h-10 rounded-full bg-gradient-to-b from-[#5AC8FA] to-[#007AFF] text-white font-bold text-[14px] flex items-center justify-center shrink-0">
+                -
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="studentName" class="text-[14.5px] font-semibold text-black truncate">-</span>
+                  <span id="studentClass" class="bg-[#007AFF]/12 text-[#007AFF] text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0">-</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 mt-0.5 text-[12px] text-ios-secondary">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-[#FF9500] shrink-0"></i>
+                  <span>7 Hari Kerja <span id="dueDateText"></span></span>
+                </div>
+              </div>
+            </div>
+
+            <i data-lucide="chevron-right" class="w-4 h-4 text-ios-gray2 shrink-0"></i>
+          </div>
+
+          <button
+            id="borrowCtaBtn"
+            type="button"
+            onclick="handleBorrowAction()"
+            class="ios-spring mt-4 w-full h-[50px] bg-[#007AFF] hover:bg-[#0062CC] text-white font-semibold text-[16px] tracking-[-0.01em] rounded-[15px] flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_14px_rgba(0,122,255,0.28)]"
+          >
+            <span id="borrowCtaLabel">Pinjam Laporan Sekarang</span>
+            <i id="borrowCtaIcon" data-lucide="arrow-right" class="w-4 h-4 stroke-[2.4]"></i>
+          </button>
+
+          <p class="mt-3 text-center text-[11.5px] leading-[1.4] text-ios-secondary px-2">
+            Tercatat real-time di Firebase REPLIKAS. Harap kembalikan tepat waktu dan jaga kondisi fisik laporan.
+          </p>
+        </div>
+
+        <div class="pt-1">
+          <div class="flex items-center justify-between px-2 mb-2">
+            <h3 class="text-[12px] font-semibold tracking-[0.02em] text-ios-secondary uppercase">
+              Riwayat Aktivitas Laporan Ini
+            </h3>
+            <span id="activityCountBadge" class="text-[12px] font-medium text-ios-secondary">
+              0 riwayat
+            </span>
+          </div>
+
+          <div id="activityList" class="ios-card overflow-hidden divide-y divide-black/[0.06]"></div>
+        </div>
+
+      </section>
+
+      <section id="view-pinjaman" class="hidden space-y-4 ios-view-enter">
+        <div class="flex items-center justify-between px-2">
+          <h2 class="text-[12px] font-semibold uppercase tracking-[0.02em] text-ios-secondary">
+            Semua Laporan Sedang Dipinjam (<span id="activeLoansCount">0</span>)
+          </h2>
+          <button
+            type="button"
+            onclick="switchTab('saya')"
+            class="text-[13px] font-semibold text-[#007AFF] flex items-center gap-1"
+          >
+            <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            <span>Pinjam Baru</span>
+          </button>
+        </div>
+
+        <div id="myLoansContainer" class="space-y-3"></div>
+      </section>
+
+      <section id="view-bantuan" class="hidden space-y-4 ios-view-enter">
+        <div class="ios-card p-4 space-y-3 no-print">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-[14px] bg-[#34C759]/15 text-[#248A3D] flex items-center justify-center shrink-0">
+              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-[16px] font-bold text-black">Impor Excel & Cetak QR</h2>
+              <p class="text-[12.5px] text-ios-secondary">Sinkronisasi file DATA_PENGUMPULAN_PW</p>
+            </div>
+          </div>
+
+          <label class="ios-spring block w-full text-center bg-[#007AFF]/10 hover:bg-[#007AFF]/15 text-[#007AFF] font-semibold text-[13.5px] py-3 px-4 rounded-[14px] cursor-pointer border border-dashed border-[#007AFF]/40">
+            <span>Pilih File Excel (.xlsx)</span>
+            <input type="file" id="inputExcel" accept=".xlsx, .xls" class="hidden" />
+          </label>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="ios-spring w-full bg-[#1C1C1E] text-white font-semibold text-[13.5px] py-2.5 px-4 rounded-[14px] flex items-center justify-center gap-2"
+          >
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Cetak Semua Stiker QR (<span id="totalQrCount">0</span>)</span>
+          </button>
+        </div>
+
+        <div>
+          <h3 class="px-2 mb-2 text-[12px] font-semibold uppercase tracking-[0.02em] text-ios-secondary no-print">
+            Pratinjau Stiker QR Buku
+          </h3>
+          <div id="printableQrArea" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="ios-tab-glass sticky bottom-0 left-0 right-0 pt-2 pb-2 px-4 z-30 select-none">
+      <div class="flex items-center justify-around">
+        <button
+          id="nav-saya"
+          type="button"
+          onclick="switchTab('saya')"
+          class="ios-spring flex flex-col items-center justify-center gap-0.5 py-0.5 px-5 text-[#007AFF] cursor-pointer"
+        >
+          <i data-lucide="scan-line" class="w-[22px] h-[22px] stroke-[2.2]"></i>
+          <span class="text-[10.5px] font-semibold tracking-tight">Scan QR</span>
+        </button>
+
+        <button
+          id="nav-pinjaman"
+          type="button"
+          onclick="switchTab('pinjaman')"
+          class="ios-spring relative flex flex-col items-center justify-center gap-0.5 py-0.5 px-5 text-ios-gray cursor-pointer"
+        >
+          <div class="relative">
+            <i data-lucide="book-open" class="w-[22px] h-[22px] stroke-[2]"></i>
+            <span id="navLoanDot" class="hidden absolute -top-1 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#FF3B30] text-white text-[10px] font-bold flex items-center justify-center">
+              0
+            </span>
+          </div>
+          <span class="text-[10.5px] font-medium tracking-tight">Dipinjam</span>
+        </button>
+
+        <button
+          id="nav-bantuan"
+          type="button"
+          onclick="switchTab('bantuan')"
+          class="ios-spring flex flex-col items-center justify-center gap-0.5 py-0.5 px-5 text-ios-gray cursor-pointer"
+        >
+          <i data-lucide="qr-code" class="w-[22px] h-[22px] stroke-[2]"></i>
+          <span class="text-[10.5px] font-medium tracking-tight">Admin QR</span>
+        </button>
+      </div>
+
+      <div class="mt-2 flex justify-center">
+        <div class="w-32 h-[4.5px] rounded-full bg-black/25"></div>
+      </div>
+    </nav>
+
+    <div id="scannerModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end justify-center">
+      <div class="w-full max-w-[430px] bg-[#F2F2F7] rounded-t-[32px] pt-2.5 px-5 pb-7 shadow-2xl ios-sheet-enter max-h-[88vh] overflow-y-auto no-scrollbar">
+        <div class="w-9 h-1.5 rounded-full bg-black/20 mx-auto mb-3"></div>
+
+        <div class="flex items-center justify-between pb-3">
+          <div>
+            <h3 id="scannerModalTitle" class="text-[18px] font-bold text-black tracking-tight">Scanner QR Laporan</h3>
+            <p id="scannerModalSubtitle" class="text-[12.5px] text-ios-secondary">Arahkan kamera ke stiker QR sampul laporan</p>
+          </div>
+          <button type="button" onclick="closeScannerModal()" class="ios-spring w-8 h-8 rounded-full bg-black/8 flex items-center justify-center text-ios-secondary">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
+
+        <div id="cameraBox" class="mt-1 rounded-[24px] bg-[#1C1C1E] p-3 overflow-hidden">
+          <div id="qr-reader" class="w-full"></div>
+        </div>
+
+        <div id="singleQrBox" class="hidden mt-1 rounded-[24px] bg-white p-6 flex flex-col items-center justify-center">
+          <div id="singleQrCanvas"></div>
+          <p id="singleQrLabel" class="font-mono text-[14px] font-bold text-black mt-3"></p>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex items-center justify-between px-1 mb-2">
+            <span class="text-[11.5px] font-semibold uppercase tracking-wider text-ios-secondary">
+              Pilih Laporan Manual (<span id="reportListCount">0</span>)
+            </span>
+            <input id="searchReportInput" type="text" placeholder="Cari judul/kode..." class="text-[12px] bg-white px-2.5 py-1 rounded-full border border-black/10 focus:outline-none w-36" />
+          </div>
+          <div id="sampleReportsList" class="ios-card overflow-hidden divide-y divide-black/[0.06] max-h-52 overflow-y-auto no-scrollbar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="studentPickerModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end justify-center">
+      <div class="w-full max-w-[430px] bg-[#F2F2F7] rounded-t-[32px] pt-2.5 px-5 pb-7 shadow-2xl ios-sheet-enter">
+        <div class="w-9 h-1.5 rounded-full bg-black/20 mx-auto mb-3"></div>
+
+        <div class="flex items-center justify-between pb-3">
+          <div>
+            <h3 class="text-[18px] font-bold text-black tracking-tight">Pilih Siswa Terdaftar</h3>
+            <p class="text-[12.5px] text-ios-secondary">Ketuk nama siswa untuk mengisi NIS otomatis</p>
+          </div>
+          <button type="button" onclick="closeStudentPickerModal()" class="ios-spring w-8 h-8 rounded-full bg-black/8 flex items-center justify-center text-ios-secondary">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
+
+        <input id="searchStudentInput" type="text" placeholder="Cari nama atau NIS siswa..." class="w-full bg-white rounded-[12px] px-3.5 py-2 text-[13.5px] mb-2.5 focus:outline-none" />
+
+        <div id="studentPickerList" class="ios-card overflow-hidden divide-y divide-black/[0.06] max-h-64 overflow-y-auto no-scrollbar"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
