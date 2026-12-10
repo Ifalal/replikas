@@ -17,6 +17,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -29,7 +30,7 @@
               card: '#FFFFFF',
               grouped: '#F2F2F7',
               blue: '#007AFF',
-              blueDark: '#0062CC',
+              blueDark: '#0056B3',
               green: '#34C759',
               orange: '#FF9500',
               red: '#FF3B30',
@@ -38,7 +39,7 @@
               gray5: '#E5E5EA',
               gray6: '#F2F2F7',
               label: '#000000',
-              secondary: 'rgba(60, 60, 67, 0.6)',
+              secondary: 'rgba(60, 60, 67, 0.65)',
               tertiary: 'rgba(60, 60, 67, 0.3)',
             }
           }
@@ -52,10 +53,11 @@
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      background-color: #E5E5EA;
+      background: radial-gradient(circle at 50% 0%, #EFEFF4 0%, #DCDCE2 100%);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
       color: #000000;
       margin: 0;
@@ -63,6 +65,13 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    html.dark body {
+      background: radial-gradient(circle at 50% 0%, #1C1C20 0%, #09090B 100%);
+      color: #FFFFFF;
     }
 
     .ios-device {
@@ -74,21 +83,32 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    html.dark .ios-device {
+      background-color: #000000;
     }
 
     @media (min-width: 480px) {
       body {
-        padding: 20px 0;
+        padding: 24px 0;
       }
       .ios-device {
-        min-height: calc(100vh - 40px);
-        max-height: 900px;
+        min-height: calc(100vh - 48px);
+        max-height: 912px;
         border-radius: 52px;
         overflow: hidden;
         box-shadow:
           0 0 0 11px #1C1C1E,
           0 0 0 13px #3A3A3C,
-          0 30px 70px rgba(0, 0, 0, 0.28);
+          0 32px 80px rgba(0, 0, 0, 0.24);
+      }
+      html.dark .ios-device {
+        box-shadow:
+          0 0 0 11px #2C2C2E,
+          0 0 0 13px #48484A,
+          0 32px 80px rgba(0, 0, 0, 0.65);
       }
     }
 
@@ -102,32 +122,57 @@
 
     .ios-glass {
       background: rgba(242, 242, 247, 0.84);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      backdrop-filter: saturate(190%) blur(26px);
+      -webkit-backdrop-filter: saturate(190%) blur(26px);
+      border-bottom: 0.5px solid rgba(60, 60, 67, 0.1);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html.dark .ios-glass {
+      background: rgba(28, 28, 30, 0.82);
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.11);
     }
 
     .ios-tab-glass {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border-top: 0.5px solid rgba(60, 60, 67, 0.16);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(190%) blur(26px);
+      -webkit-backdrop-filter: saturate(190%) blur(26px);
+      border-top: 0.5px solid rgba(60, 60, 67, 0.12);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html.dark .ios-tab-glass {
+      background: rgba(24, 24, 26, 0.88);
+      border-top: 0.5px solid rgba(255, 255, 255, 0.11);
     }
 
     .ios-card {
       background: #FFFFFF;
       border-radius: 22px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+      border: 0.5px solid rgba(0, 0, 0, 0.045);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.025), 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html.dark .ios-card {
+      background: #1C1C1E;
+      border: 0.5px solid rgba(255, 255, 255, 0.085);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
     }
 
     .ios-hairline {
-      border-bottom: 0.5px solid rgba(60, 60, 67, 0.12);
+      border-bottom: 0.5px solid rgba(60, 60, 67, 0.09);
+    }
+
+    html.dark .ios-hairline {
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.09);
     }
 
     .ios-spring {
-      transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .ios-spring:active {
-      transform: scale(0.97);
+      transform: scale(0.965);
     }
 
     @keyframes iosFadeSlide {
@@ -135,7 +180,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .ios-view-enter {
-      animation: iosFadeSlide 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: iosFadeSlide 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     @keyframes sheetUp {
@@ -144,6 +189,55 @@
     }
     .ios-sheet-enter {
       animation: sheetUp 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .pin-shake {
+      animation: shakeError 0.35s ease;
+    }
+
+    @keyframes scanLaser {
+      0%, 100% { top: 18%; opacity: 0.45; }
+      50% { top: 78%; opacity: 0.95; }
+    }
+    .scan-laser {
+      animation: scanLaser 2.4s ease-in-out infinite;
+    }
+
+    #activityList:empty::before {
+      content: "Belum ada riwayat peminjaman untuk laporan ini.";
+      display: block;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: rgba(60, 60, 67, 0.55);
+    }
+
+    html.dark #activityList:empty::before {
+      color: rgba(235, 235, 245, 0.5);
+    }
+
+    #myLoansContainer:empty::before {
+      content: "Tidak ada laporan yang sedang dipinjam saat ini.";
+      display: block;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(60, 60, 67, 0.6);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+    }
+
+    html.dark #myLoansContainer:empty::before {
+      background: #1C1C1E;
+      color: rgba(235, 235, 245, 0.55);
+      border: 0.5px solid rgba(255, 255, 255, 0.08);
     }
 
     #qr-reader {
@@ -157,162 +251,207 @@
     }
 
     @media print {
-      body { background: #fff; padding: 0; }
-      .ios-device { max-width: 100%; max-height: none; box-shadow: none; border-radius: 0; background: #fff; }
-      .ios-glass, .ios-tab-glass, #view-saya, #view-pinjaman, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0; }
+      .ios-device { max-width: 100%; max-height: none; box-shadow: none; border-radius: 0; background: #fff !important; }
+      .ios-glass, .ios-tab-glass, #view-saya, #view-pinjaman, #adminPinModal, .no-print { display: none !important; }
       #view-bantuan { display: block !important; }
       #printableQrArea { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     }
   </style>
+
+  <!-- Inisialisasi Tema Awal Sebelum Render (Anti-Flash) -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('replikas_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body>
 
   <div class="ios-device">
 
-    <div id="statusToast" class="pointer-events-none fixed sm:absolute top-3 left-1/2 -translate-x-1/2 z-40 opacity-0 -translate-y-2 transition-all duration-300">
-      <div class="bg-[#1C1C1E]/95 backdrop-blur-md text-white rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg">
-        <span id="toastDot" class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+    <!-- Toast Status -->
+    <div id="statusToast" class="pointer-events-none fixed sm:absolute top-3.5 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 transition-all duration-300">
+      <div class="bg-[#1C1C1E]/95 dark:bg-[#2C2C2E]/95 backdrop-blur-xl text-white rounded-full px-4 py-2 flex items-center gap-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.25)] border border-white/10">
+        <span id="toastDot" class="w-2 h-2 rounded-full bg-[#34C759] animate-pulse"></span>
         <span id="toastText" class="text-[12px] font-semibold tracking-tight whitespace-nowrap">REPLIKAS QR</span>
       </div>
     </div>
 
-    <div class="ios-glass sticky top-0 z-30 pt-4 pb-2.5 px-4 select-none">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-[10px] bg-gradient-to-b from-[#0A84FF] to-[#007AFF] text-white flex items-center justify-center shadow-xs">
-            <i data-lucide="qr-code" class="w-4 h-4 stroke-[2.2]"></i>
+    <!-- Header -->
+    <header class="ios-glass sticky top-0 z-30 pt-4 pb-3 px-4 select-none">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-[12px] bg-gradient-to-br from-[#0A84FF] via-[#007AFF] to-[#0055D4] text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,122,255,0.32)] ring-1 ring-inset ring-white/25 shrink-0">
+            <i data-lucide="qr-code" class="w-[18px] h-[18px] stroke-[2.2]"></i>
           </div>
-          <div>
-            <h1 id="navLargeTitle" class="text-[20px] font-bold tracking-[-0.025em] text-black leading-none">
-              REPLIKAS
-            </h1>
-            <p class="text-[11px] font-medium text-ios-secondary mt-0.5">SIM-RPL</p>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 id="navLargeTitle" class="text-[19px] font-extrabold tracking-[-0.03em] text-black dark:text-white leading-none">
+                REPLIKAS
+              </h1>
+              <span class="text-[9.5px] font-bold tracking-wider uppercase bg-[#FF9500]/15 dark:bg-[#FF9F0A]/20 text-[#C96F00] dark:text-[#FFD60A] px-1.5 py-0.5 rounded-[6px] border border-[#FF9500]/20">
+                beta
+              </span>
+            </div>
+            <p class="text-[11px] font-medium text-ios-secondary dark:text-white/60 mt-0.5 truncate">Arsip Laporan Project Work</p>
           </div>
         </div>
 
-        <div id="rakBadge" class="inline-flex items-center gap-1.5 bg-[#34C759]/15 text-[#248A3D] px-3 py-1 rounded-full text-[12px] font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span>
-          <span id="rakText">Berkas #01</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div id="rakBadge" class="inline-flex items-center gap-1.5 bg-[#34C759]/15 dark:bg-[#30D158]/20 text-[#1F7A34] dark:text-[#30D158] px-2.5 py-1.5 rounded-full text-[11px] font-bold border border-[#34C759]/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span>
+            <span id="rakText">Berkas #01</span>
+          </div>
+
+          <!-- Tombol Switcher Mode Terang / Gelap -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleThemeMode()"
+            title="Ganti Mode Terang / Gelap"
+            aria-label="Ganti Mode Terang atau Gelap"
+            class="ios-spring w-8 h-8 rounded-full bg-white dark:bg-[#2C2C2E] text-black dark:text-[#FFD60A] border border-black/[0.06] dark:border-white/10 shadow-2xs flex items-center justify-center cursor-pointer"
+          >
+            <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 stroke-[2.2] dark:hidden"></i>
+            <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 stroke-[2.2] hidden dark:block"></i>
+          </button>
         </div>
       </div>
 
       <button
         type="button"
         onclick="openScannerModal('scan')"
-        class="ios-spring mt-3 w-full bg-white/95 rounded-[14px] px-3.5 py-2.5 flex items-center justify-between shadow-[0_1px_4px_rgba(0,0,0,0.04)] text-left"
+        class="ios-spring mt-3 w-full bg-white dark:bg-[#2C2C2E] hover:bg-white/95 dark:hover:bg-[#3A3A3C] rounded-[15px] p-1.5 pl-3 flex items-center justify-between shadow-[0_2px_10px_rgba(0,0,0,0.035)] border border-black/[0.05] dark:border-white/[0.08] text-left group"
       >
-        <div class="flex items-center gap-2.5">
-          <div class="w-6 h-6 rounded-full bg-[#007AFF]/12 text-[#007AFF] flex items-center justify-center">
-            <i data-lucide="scan-line" class="w-3.5 h-3.5 stroke-[2.4]"></i>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-7 h-7 rounded-[10px] bg-[#007AFF]/10 dark:bg-[#0A84FF]/20 group-hover:bg-[#007AFF] text-[#007AFF] dark:text-[#0A84FF] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+            <i data-lucide="scan-line" class="w-4 h-4 stroke-[2.3]"></i>
           </div>
-          <span class="text-[13px] font-semibold text-[#007AFF] tracking-[-0.01em]">
-            Scan Kamera / Pilih Laporan
+          <span class="text-[13px] font-semibold text-black dark:text-white tracking-[-0.01em] truncate">
+            Scan QR Laporan
           </span>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <span id="headerReportCode" class="font-mono text-[11.5px] font-semibold text-ios-secondary bg-[#F2F2F7] px-2.5 py-0.5 rounded-full">
+        <div class="flex items-center gap-1.5 bg-[#F2F2F7] dark:bg-[#1C1C1E] px-2.5 py-1.5 rounded-[10px] shrink-0">
+          <span id="headerReportCode" class="font-mono text-[11px] font-bold text-[#007AFF] dark:text-[#0A84FF]">
             MEMUAT...
           </span>
           <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-ios-gray"></i>
         </div>
       </button>
-    </div>
+    </header>
 
-    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-2 pb-28">
+    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-28">
 
+      <!-- TAB 1: SCAN & PEMINJAMAN -->
       <section id="view-saya" class="space-y-4 ios-view-enter">
 
-        <div class="ios-card p-4">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <span id="reportStatusBadge" class="inline-flex items-center gap-1.5 bg-[#34C759]/15 text-[#248A3D] px-2.5 py-1 rounded-full text-[12px] font-semibold">
-                <span id="reportStatusDot" class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span>
-                <span id="reportStatusText">Tersedia</span>
-              </span>
+        <div class="ios-card overflow-hidden">
+          <div class="p-4 pb-3.5 bg-gradient-to-b from-[#007AFF]/[0.04] dark:from-[#0A84FF]/[0.1] to-transparent">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span id="reportStatusBadge" class="inline-flex items-center gap-1.5 bg-[#34C759]/15 dark:bg-[#30D158]/20 text-[#1F7A34] dark:text-[#30D158] px-2.5 py-1 rounded-full text-[11.5px] font-bold">
+                  <span id="reportStatusDot" class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span>
+                  <span id="reportStatusText">Tersedia</span>
+                </span>
 
-              <span class="inline-flex items-center bg-[#F2F2F7] text-ios-secondary px-2.5 py-1 rounded-full text-[12px] font-medium">
-                Laporan Project Work
-              </span>
+                <span class="inline-flex items-center bg-black/[0.045] dark:bg-white/[0.08] text-ios-secondary dark:text-white/70 px-2.5 py-1 rounded-full text-[11.5px] font-medium">
+                  Project Work
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onclick="openScannerModal('view-qr')"
+                title="Tampilkan QR Code Laporan"
+                class="ios-spring w-9 h-9 rounded-[12px] bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#007AFF]/12 flex items-center justify-center text-[#007AFF] dark:text-[#0A84FF] shrink-0 border border-black/[0.04] dark:border-white/[0.08]"
+              >
+                <i data-lucide="qr-code" class="w-[18px] h-[18px] stroke-[2.1]"></i>
+              </button>
             </div>
 
-            <button
-              type="button"
-              onclick="openScannerModal('view-qr')"
-              title="Tampilkan QR Code"
-              class="ios-spring w-10 h-10 rounded-full bg-[#F2F2F7] hover:bg-[#E5E5EA] flex items-center justify-center text-[#007AFF] shrink-0"
-            >
-              <i data-lucide="qr-code" class="w-[18px] h-[18px] stroke-[2.1]"></i>
-            </button>
+            <h2 id="reportTitle" class="mt-3 text-[16.5px] leading-[1.36] font-bold text-black dark:text-white tracking-[-0.02em]">
+              Silakan unggah Excel di tab Admin QR untuk memuat data
+            </h2>
           </div>
 
-          <h2 id="reportTitle" class="mt-3 text-[17px] leading-[1.32] font-bold text-black tracking-[-0.02em]">
-            Silakan unggah Excel di tab Admin QR untuk memuat data
-          </h2>
-
-          <div class="mt-3.5 bg-[#F2F2F7]/80 rounded-[16px] overflow-hidden">
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 ios-hairline">
-              <div class="flex items-center gap-2 text-ios-secondary text-[13px]">
-                <i data-lucide="user" class="w-4 h-4 text-ios-gray shrink-0"></i>
-                <span>Penulis</span>
+          <div class="px-4 pb-4">
+            <div class="bg-[#F2F2F7]/80 dark:bg-[#2C2C2E]/75 rounded-[16px] overflow-hidden border border-black/[0.03] dark:border-white/[0.06]">
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 ios-hairline">
+                <div class="flex items-center gap-2 text-ios-secondary dark:text-white/60 text-[12.5px]">
+                  <i data-lucide="user" class="w-4 h-4 text-ios-gray shrink-0"></i>
+                  <span>Penulis</span>
+                </div>
+                <div class="text-right min-w-0">
+                  <div id="reportAuthor" class="text-[13px] font-semibold text-black dark:text-white leading-tight truncate">-</div>
+                  <div id="reportAuthorNis" class="font-mono text-[11px] text-ios-gray mt-0.5">NIS: -</div>
+                </div>
               </div>
-              <div class="text-right">
-                <div id="reportAuthor" class="text-[13.5px] font-semibold text-black leading-tight">-</div>
-                <div id="reportAuthorNis" class="font-mono text-[11px] text-ios-gray mt-0.5">NIS: -</div>
+
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 ios-hairline">
+                <div class="flex items-center gap-2 text-ios-secondary dark:text-white/60 text-[12.5px]">
+                  <i data-lucide="user-check" class="w-4 h-4 text-ios-gray shrink-0"></i>
+                  <span>Pembimbing</span>
+                </div>
+                <div id="reportMentor" class="text-[12.5px] font-semibold text-black dark:text-white text-right max-w-[205px] truncate">-</div>
+              </div>
+
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-ios-secondary dark:text-white/60 text-[12.5px]">
+                  <i data-lucide="graduation-cap" class="w-4 h-4 text-ios-gray shrink-0"></i>
+                  <span>Kelas</span>
+                </div>
+                <span id="reportMajor" class="bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF] text-[11.5px] font-bold px-2.5 py-0.5 rounded-full">-</span>
               </div>
             </div>
 
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 ios-hairline">
-              <div class="flex items-center gap-2 text-ios-secondary text-[13px]">
-                <i data-lucide="user-check" class="w-4 h-4 text-ios-gray shrink-0"></i>
-                <span>Pembimbing</span>
+            <div class="mt-3 pt-0.5 flex items-center justify-between text-[11.5px]">
+              <div class="flex items-center gap-1.5 text-[#1F7A34] dark:text-[#30D158] font-semibold">
+                <i data-lucide="shield-check" class="w-4 h-4 stroke-[2.2]"></i>
+                <span>Hardcover Fisik Terverifikasi</span>
               </div>
-              <div id="reportMentor" class="text-[12.5px] font-semibold text-black text-right max-w-[200px] truncate">-</div>
+              <span id="reportCopy" class="font-mono text-[11px] text-ios-gray font-semibold bg-[#F2F2F7] dark:bg-[#2C2C2E] px-2 py-0.5 rounded-md">2025 / 2026</span>
             </div>
-
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-ios-secondary text-[13px]">
-                <i data-lucide="graduation-cap" class="w-4 h-4 text-ios-gray shrink-0"></i>
-                <span>Kelas</span>
-              </div>
-              <span id="reportMajor" class="bg-[#007AFF]/12 text-[#007AFF] text-[12px] font-semibold px-2.5 py-0.5 rounded-full">-</span>
-            </div>
-          </div>
-
-          <div class="mt-3 pt-0.5 flex items-center justify-between text-[12px]">
-            <div class="flex items-center gap-1.5 text-[#248A3D] font-semibold">
-              <i data-lucide="shield-check" class="w-4 h-4 stroke-[2.2]"></i>
-              <span>Hardcover Fisik Terverifikasi</span>
-            </div>
-            <span id="reportCopy" class="font-mono text-[11.5px] text-ios-gray font-medium">2025 / 2026</span>
           </div>
         </div>
 
         <div class="ios-card p-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-[11px] bg-[#007AFF] text-white flex items-center justify-center shrink-0">
-              <i data-lucide="clipboard-check" class="w-[18px] h-[18px] stroke-[2.2]"></i>
-            </div>
-            <div>
-              <h3 class="text-[16px] font-bold text-black tracking-[-0.015em] leading-tight">
-                Peminjaman Laporan
-              </h3>
-              <p class="text-[12px] text-ios-secondary mt-0.5">
-                Masukkan NIS atau pilih daftar siswa
-              </p>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-[12px] bg-gradient-to-b from-[#0A84FF] to-[#007AFF] text-white flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(0,122,255,0.28)]">
+                <i data-lucide="clipboard-check" class="w-[18px] h-[18px] stroke-[2.2]"></i>
+              </div>
+              <div>
+                <h3 class="text-[15.5px] font-bold text-black dark:text-white tracking-[-0.015em] leading-tight">
+                  Form Peminjaman
+                </h3>
+                <p class="text-[12px] text-ios-secondary dark:text-white/60 mt-0.5">
+                  Silahkan masukkan Nomor Induk Siswa (NIS)
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="mt-4 mb-1.5 px-1 flex items-center justify-between">
-            <label for="nisInput" class="text-[11px] font-semibold tracking-[0.03em] text-ios-secondary uppercase">
+          <div class="mt-4 mb-1.5 px-0.5 flex items-center justify-between">
+            <label for="nisInput" class="text-[11px] font-bold tracking-[0.04em] text-ios-secondary dark:text-white/60 uppercase">
               Nomor Induk Siswa (NIS)
             </label>
-            <button type="button" onclick="openStudentPickerModal()" class="text-[11.5px] font-semibold text-[#007AFF]">
-              Cari Nama Siswa
+            <button
+              type="button"
+              onclick="openStudentPickerModal()"
+              class="ios-spring inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#007AFF] dark:text-[#0A84FF] bg-[#007AFF]/10 dark:bg-[#0A84FF]/20 hover:bg-[#007AFF]/15 px-2.5 py-1 rounded-full"
+            >
+              <i data-lucide="search" class="w-3 h-3 stroke-[2.5]"></i>
+              <span>Direktori Siswa</span>
             </button>
           </div>
 
-          <div id="nisInputWrapper" class="flex items-center justify-between bg-[#F2F2F7] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/40 rounded-[14px] px-3.5 py-2.5 transition-all">
+          <div id="nisInputWrapper" class="flex items-center justify-between bg-[#F2F2F7] dark:bg-[#2C2C2E] focus-within:bg-white dark:focus-within:bg-[#3A3A3C] focus-within:ring-2 focus-within:ring-[#007AFF]/45 rounded-[14px] px-3.5 py-2.5 transition-all border border-transparent focus-within:border-[#007AFF]/30">
             <div class="flex items-center gap-2.5 flex-1 min-w-0">
               <i data-lucide="id-card" class="w-[18px] h-[18px] text-ios-gray shrink-0"></i>
               <input
@@ -320,21 +459,36 @@
                 type="text"
                 inputmode="numeric"
                 maxlength="12"
-                placeholder="Ketik NIS peminjam..."
-                class="w-full bg-transparent font-mono text-[15px] font-semibold text-black placeholder:text-ios-gray2 focus:outline-none tracking-wide"
+                placeholder="Contoh: 10243800"
+                class="w-full bg-transparent font-mono text-[15px] font-semibold text-black dark:text-white placeholder:text-ios-gray2 dark:placeholder:text-white/35 focus:outline-none tracking-wide"
               />
             </div>
 
-            <div id="nisValidBadge" class="hidden inline-flex items-center gap-1 bg-white text-[#248A3D] px-2.5 py-1 rounded-full text-[11.5px] font-semibold shadow-2xs shrink-0 ml-2">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#34C759] stroke-[2.4]"></i>
-              <span>Valid</span>
+            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+              <div id="nisValidBadge" class="hidden inline-flex items-center gap-1 bg-white dark:bg-[#1C1C1E] text-[#1F7A34] dark:text-[#30D158] px-2.5 py-1 rounded-full text-[11px] font-bold shadow-2xs">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#34C759] stroke-[2.4]"></i>
+                <span>Terdaftar</span>
+              </div>
             </div>
           </div>
 
-          <div id="manualBorrowerBox" class="hidden mt-2.5 space-y-2 bg-[#F2F2F7]/80 p-3 rounded-[14px]">
-            <p class="text-[11.5px] text-ios-secondary font-medium">NIS baru terdeteksi — lengkapi data peminjam:</p>
-            <input id="manualNameInput" type="text" placeholder="Nama Lengkap Peminjam" class="w-full bg-white rounded-[10px] px-3 py-2 text-[13.5px] font-medium focus:outline-none" />
-            <input id="manualClassInput" type="text" placeholder="Kelas (misal: XI RPL 1)" class="w-full bg-white rounded-[10px] px-3 py-2 text-[13.5px] font-medium focus:outline-none" />
+          <div id="manualBorrowerBox" class="hidden mt-3 space-y-2.5 bg-[#FF9500]/[0.08] dark:bg-[#FF9F0A]/[0.14] border border-[#FF9500]/25 p-3.5 rounded-[16px]">
+            <div class="flex items-center gap-1.5 text-[#B26500] dark:text-[#FFD60A] text-[12px] font-semibold">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5 stroke-[2.3]"></i>
+              <span>NIS baru terdeteksi — lengkapi identitas peminjam:</span>
+            </div>
+            <input
+              id="manualNameInput"
+              type="text"
+              placeholder="Nama Lengkap Peminjam"
+              class="w-full bg-white dark:bg-[#2C2C2E] text-black dark:text-white rounded-[11px] px-3 py-2.5 text-[13.5px] font-medium border border-black/[0.06] dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30"
+            />
+            <input
+              id="manualClassInput"
+              type="text"
+              placeholder="Kelas (misal: XI RPL 1)"
+              class="w-full bg-white dark:bg-[#2C2C2E] text-black dark:text-white rounded-[11px] px-3 py-2.5 text-[13.5px] font-medium border border-black/[0.06] dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30"
+            />
           </div>
 
           <div
@@ -342,123 +496,159 @@
             onclick="openStudentPickerModal()"
             role="button"
             tabindex="0"
-            class="hidden ios-spring mt-3 bg-[#F2F2F7]/85 hover:bg-[#E5E5EA]/70 rounded-[16px] p-3 flex items-center justify-between gap-2.5 cursor-pointer"
+            class="hidden ios-spring mt-3 bg-[#F2F2F7]/90 dark:bg-[#2C2C2E] hover:bg-[#E5E5EA]/70 dark:hover:bg-[#3A3A3C] border border-black/[0.04] dark:border-white/[0.08] rounded-[16px] p-3 flex items-center justify-between gap-2.5 cursor-pointer"
           >
             <div class="flex items-center gap-3 min-w-0">
-              <div id="studentAvatar" class="w-10 h-10 rounded-full bg-gradient-to-b from-[#5AC8FA] to-[#007AFF] text-white font-bold text-[14px] flex items-center justify-center shrink-0">
+              <div id="studentAvatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-[#5AC8FA] to-[#007AFF] text-white font-bold text-[14px] flex items-center justify-center shrink-0 shadow-xs">
                 -
               </div>
 
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span id="studentName" class="text-[14.5px] font-semibold text-black truncate">-</span>
-                  <span id="studentClass" class="bg-[#007AFF]/12 text-[#007AFF] text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0">-</span>
+                  <span id="studentName" class="text-[14px] font-bold text-black dark:text-white truncate">-</span>
+                  <span id="studentClass" class="bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF] text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0">-</span>
                 </div>
 
-                <div class="flex items-center gap-1.5 mt-0.5 text-[12px] text-ios-secondary">
-                  <i data-lucide="clock" class="w-3.5 h-3.5 text-[#FF9500] shrink-0"></i>
-                  <span>7 Hari Kerja <span id="dueDateText"></span></span>
+                <div class="flex items-center gap-1.5 mt-0.5 text-[11.5px] text-ios-secondary dark:text-white/60 font-medium">
+                  <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-[#FF9500] shrink-0"></i>
+                  <span>Durasi 7 Hari Kerja <span id="dueDateText" class="text-black dark:text-white font-semibold"></span></span>
                 </div>
               </div>
             </div>
 
-            <i data-lucide="chevron-right" class="w-4 h-4 text-ios-gray2 shrink-0"></i>
+            <div class="w-7 h-7 rounded-full bg-white dark:bg-[#1C1C1E] flex items-center justify-center shrink-0 shadow-2xs">
+              <i data-lucide="chevron-right" class="w-4 h-4 text-ios-gray"></i>
+            </div>
           </div>
 
           <button
             id="borrowCtaBtn"
             type="button"
             onclick="handleBorrowAction()"
-            class="ios-spring mt-4 w-full h-[50px] bg-[#007AFF] hover:bg-[#0062CC] text-white font-semibold text-[16px] tracking-[-0.01em] rounded-[15px] flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_14px_rgba(0,122,255,0.28)]"
+            class="ios-spring mt-4 w-full h-[50px] bg-gradient-to-b from-[#0A84FF] to-[#007AFF] hover:from-[#007AFF] hover:to-[#0062CC] text-white font-semibold text-[15.5px] tracking-[-0.01em] rounded-[15px] flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(0,122,255,0.28)] ring-1 ring-inset ring-white/20"
           >
             <span id="borrowCtaLabel">Pinjam Laporan Sekarang</span>
             <i id="borrowCtaIcon" data-lucide="arrow-right" class="w-4 h-4 stroke-[2.4]"></i>
           </button>
 
-          <p class="mt-3 text-center text-[11.5px] leading-[1.4] text-ios-secondary px-2">
-            Tercatat real-time di Firebase REPLIKAS. Harap kembalikan tepat waktu dan jaga kondisi fisik laporan.
-          </p>
+          <div class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-ios-secondary dark:text-white/55 text-center px-2">
+            <i data-lucide="cloud-check" class="w-3.5 h-3.5 text-[#34C759] shrink-0"></i>
+            <span>Sinkronisasi real-time REPLIKAS • Kembalikan tepat waktu</span>
+          </div>
         </div>
 
         <div class="pt-1">
-          <div class="flex items-center justify-between px-2 mb-2">
-            <h3 class="text-[12px] font-semibold tracking-[0.02em] text-ios-secondary uppercase">
-              Riwayat Aktivitas Laporan Ini
+          <div class="flex items-center justify-between px-1.5 mb-2">
+            <h3 class="text-[11.5px] font-bold tracking-[0.04em] text-ios-secondary dark:text-white/60 uppercase">
+              Riwayat Aktivitas Laporan
             </h3>
-            <span id="activityCountBadge" class="text-[12px] font-medium text-ios-secondary">
+            <span id="activityCountBadge" class="text-[11.5px] font-semibold text-ios-secondary dark:text-white/70 bg-black/[0.05] dark:bg-white/[0.1] px-2 py-0.5 rounded-full">
               0 riwayat
             </span>
           </div>
 
-          <div id="activityList" class="ios-card overflow-hidden divide-y divide-black/[0.06]"></div>
+          <div id="activityList" class="ios-card overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.08]"></div>
         </div>
 
       </section>
 
+      <!-- TAB 2: DAFTAR PINJAMAN AKTIF -->
       <section id="view-pinjaman" class="hidden space-y-4 ios-view-enter">
-        <div class="flex items-center justify-between px-2">
-          <h2 class="text-[12px] font-semibold uppercase tracking-[0.02em] text-ios-secondary">
-            Semua Laporan Sedang Dipinjam (<span id="activeLoansCount">0</span>)
-          </h2>
+        <div class="ios-card p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-[11px] bg-[#FF9500]/15 dark:bg-[#FF9F0A]/20 text-[#FF9500] flex items-center justify-center">
+              <i data-lucide="book-open-check" class="w-[18px] h-[18px] stroke-[2.2]"></i>
+            </div>
+            <div>
+              <h2 class="text-[14px] font-bold text-black dark:text-white leading-tight">
+                Laporan Sedang Dipinjam
+              </h2>
+              <p class="text-[11.5px] text-ios-secondary dark:text-white/60">
+                Total aktif: <span id="activeLoansCount" class="font-bold text-black dark:text-white">0</span> berkas
+              </p>
+            </div>
+          </div>
+
           <button
             type="button"
             onclick="switchTab('saya')"
-            class="text-[13px] font-semibold text-[#007AFF] flex items-center gap-1"
+            class="ios-spring bg-[#007AFF] text-white text-[12.5px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-xs"
           >
-            <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
-            <span>Pinjam Baru</span>
+            <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.6]"></i>
+            <span>Pinjam</span>
           </button>
         </div>
 
         <div id="myLoansContainer" class="space-y-3"></div>
       </section>
 
+      <!-- TAB 3: ADMIN QR (DILINDUNGI PIN) -->
       <section id="view-bantuan" class="hidden space-y-4 ios-view-enter">
-        <div class="ios-card p-4 space-y-3 no-print">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-[14px] bg-[#34C759]/15 text-[#248A3D] flex items-center justify-center shrink-0">
-              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+        <div class="ios-card p-4 space-y-3.5 no-print">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-[14px] bg-[#34C759]/15 dark:bg-[#30D158]/20 text-[#1F7A34] dark:text-[#30D158] flex items-center justify-center shrink-0">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5 stroke-[2.2]"></i>
+              </div>
+              <div>
+                <h2 class="text-[15.5px] font-bold text-black dark:text-white">Impor Data & Cetak QR</h2>
+                <p class="text-[12px] text-ios-secondary dark:text-white/60">Unggah file <span class="font-mono text-[11px]">DATA_PENGUMPULAN_PW.xlsx</span></p>
+              </div>
             </div>
-            <div>
-              <h2 class="text-[16px] font-bold text-black">Impor Excel & Cetak QR</h2>
-              <p class="text-[12.5px] text-ios-secondary">Sinkronisasi file DATA_PENGUMPULAN_PW</p>
-            </div>
+
+            <button
+              type="button"
+              onclick="lockAdminSession()"
+              title="Kunci Kembali Akses Admin"
+              class="ios-spring inline-flex items-center gap-1 bg-[#FF3B30]/10 dark:bg-[#FF453A]/20 hover:bg-[#FF3B30]/15 text-[#FF3B30] dark:text-[#FF453A] text-[11.5px] font-bold px-2.5 py-1.5 rounded-full shrink-0"
+            >
+              <i data-lucide="lock" class="w-3.5 h-3.5 stroke-[2.4]"></i>
+              <span>Kunci</span>
+            </button>
           </div>
 
-          <label class="ios-spring block w-full text-center bg-[#007AFF]/10 hover:bg-[#007AFF]/15 text-[#007AFF] font-semibold text-[13.5px] py-3 px-4 rounded-[14px] cursor-pointer border border-dashed border-[#007AFF]/40">
-            <span>Pilih File Excel (.xlsx)</span>
+          <label class="ios-spring block w-full text-center bg-[#007AFF]/[0.06] dark:bg-[#0A84FF]/[0.12] hover:bg-[#007AFF]/[0.11] text-[#007AFF] dark:text-[#0A84FF] py-4 px-4 rounded-[16px] cursor-pointer border-2 border-dashed border-[#007AFF]/35 transition-colors">
+            <div class="w-9 h-9 rounded-full bg-white dark:bg-[#2C2C2E] text-[#007AFF] dark:text-[#0A84FF] flex items-center justify-center mx-auto mb-1.5 shadow-2xs">
+              <i data-lucide="upload-cloud" class="w-5 h-5 stroke-[2.2]"></i>
+            </div>
+            <span class="block text-[13.5px] font-bold">Pilih File Excel (.xlsx / .xls)</span>
+            <span class="block text-[11px] text-ios-secondary dark:text-white/60 mt-0.5">Otomatis menghasilkan kode QR tiap laporan</span>
             <input type="file" id="inputExcel" accept=".xlsx, .xls" class="hidden" />
           </label>
 
           <button
             type="button"
             onclick="window.print()"
-            class="ios-spring w-full bg-[#1C1C1E] text-white font-semibold text-[13.5px] py-2.5 px-4 rounded-[14px] flex items-center justify-center gap-2"
+            class="ios-spring w-full h-[46px] bg-[#1C1C1E] dark:bg-[#007AFF] hover:bg-black dark:hover:bg-[#0062CC] text-white font-semibold text-[13.5px] px-4 rounded-[14px] flex items-center justify-center gap-2 shadow-sm"
           >
-            <i data-lucide="printer" class="w-4 h-4"></i>
+            <i data-lucide="printer" class="w-4 h-4 stroke-[2.2]"></i>
             <span>Cetak Semua Stiker QR (<span id="totalQrCount">0</span>)</span>
           </button>
         </div>
 
         <div>
-          <h3 class="px-2 mb-2 text-[12px] font-semibold uppercase tracking-[0.02em] text-ios-secondary no-print">
-            Pratinjau Stiker QR Buku
-          </h3>
+          <div class="flex items-center justify-between px-1.5 mb-2 no-print">
+            <h3 class="text-[11.5px] font-bold uppercase tracking-[0.04em] text-ios-secondary dark:text-white/60">
+              Pratinjau Stiker QR Sampul
+            </h3>
+            <span class="text-[11px] text-ios-secondary dark:text-white/60">Siap Cetak A4</span>
+          </div>
           <div id="printableQrArea" class="grid grid-cols-2 gap-2.5"></div>
         </div>
       </section>
 
     </main>
 
+    <!-- Bottom Tab Bar -->
     <nav class="ios-tab-glass sticky bottom-0 left-0 right-0 pt-2 pb-2 px-4 z-30 select-none">
       <div class="flex items-center justify-around">
         <button
           id="nav-saya"
           type="button"
           onclick="switchTab('saya')"
-          class="ios-spring flex flex-col items-center justify-center gap-0.5 py-0.5 px-5 text-[#007AFF] cursor-pointer"
+          class="ios-spring flex flex-col items-center justify-center gap-0.5 py-1 px-5 rounded-2xl text-[#007AFF] cursor-pointer"
         >
-          <i data-lucide="scan-line" class="w-[22px] h-[22px] stroke-[2.2]"></i>
+          <i data-lucide="scan-line" class="w-[21px] h-[21px] stroke-[2.2]"></i>
           <span class="text-[10.5px] font-semibold tracking-tight">Scan QR</span>
         </button>
 
@@ -466,11 +656,11 @@
           id="nav-pinjaman"
           type="button"
           onclick="switchTab('pinjaman')"
-          class="ios-spring relative flex flex-col items-center justify-center gap-0.5 py-0.5 px-5 text-ios-gray cursor-pointer"
+          class="ios-spring relative flex flex-col items-center justify-center gap-0.5 py-1 px-5 rounded-2xl text-ios-gray cursor-pointer"
         >
           <div class="relative">
-            <i data-lucide="book-open" class="w-[22px] h-[22px] stroke-[2]"></i>
-            <span id="navLoanDot" class="hidden absolute -top-1 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#FF3B30] text-white text-[10px] font-bold flex items-center justify-center">
+            <i data-lucide="book-open" class="w-[21px] h-[21px] stroke-[2]"></i>
+            <span id="navLoanDot" class="hidden absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#FF3B30] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
               0
             </span>
           </div>
@@ -481,74 +671,281 @@
           id="nav-bantuan"
           type="button"
           onclick="switchTab('bantuan')"
-          class="ios-spring flex flex-col items-center justify-center gap-0.5 py-0.5 px-5 text-ios-gray cursor-pointer"
+          class="ios-spring relative flex flex-col items-center justify-center gap-0.5 py-1 px-5 rounded-2xl text-ios-gray cursor-pointer"
         >
-          <i data-lucide="qr-code" class="w-[22px] h-[22px] stroke-[2]"></i>
+          <div class="relative">
+            <i data-lucide="qr-code" class="w-[21px] h-[21px] stroke-[2]"></i>
+            <span id="adminLockIndicator" class="absolute -top-1 -right-2 w-3.5 h-3.5 rounded-full bg-[#1C1C1E] dark:bg-[#3A3A3C] text-white flex items-center justify-center">
+              <i data-lucide="lock" class="w-2 h-2 stroke-[3]"></i>
+            </span>
+          </div>
           <span class="text-[10.5px] font-medium tracking-tight">Admin QR</span>
         </button>
       </div>
 
       <div class="mt-2 flex justify-center">
-        <div class="w-32 h-[4.5px] rounded-full bg-black/25"></div>
+        <div class="w-32 h-[4.5px] rounded-full bg-black/20 dark:bg-white/25"></div>
       </div>
     </nav>
 
-    <div id="scannerModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end justify-center">
-      <div class="w-full max-w-[430px] bg-[#F2F2F7] rounded-t-[32px] pt-2.5 px-5 pb-7 shadow-2xl ios-sheet-enter max-h-[88vh] overflow-y-auto no-scrollbar">
-        <div class="w-9 h-1.5 rounded-full bg-black/20 mx-auto mb-3"></div>
+    <!-- MODAL KUNCI PIN ADMIN -->
+    <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[6px] flex items-end justify-center">
+      <div class="w-full max-w-[430px] bg-[#F2F2F7] dark:bg-[#1C1C1E] rounded-t-[32px] pt-3 px-6 pb-8 shadow-2xl ios-sheet-enter select-none border-t border-transparent dark:border-white/10">
+        <div class="w-10 h-1.5 rounded-full bg-black/20 dark:bg-white/20 mx-auto mb-4"></div>
 
-        <div class="flex items-center justify-between pb-3">
-          <div>
-            <h3 id="scannerModalTitle" class="text-[18px] font-bold text-black tracking-tight">Scanner QR Laporan</h3>
-            <p id="scannerModalSubtitle" class="text-[12.5px] text-ios-secondary">Arahkan kamera ke stiker QR sampul laporan</p>
+        <div class="flex items-center justify-between">
+          <div class="w-8"></div>
+          <div class="w-12 h-12 rounded-[16px] bg-[#1C1C1E] dark:bg-[#2C2C2E] text-white flex items-center justify-center shadow-md border border-transparent dark:border-white/10">
+            <i data-lucide="shield-lock" class="w-6 h-6 stroke-[2.1]"></i>
           </div>
-          <button type="button" onclick="closeScannerModal()" class="ios-spring w-8 h-8 rounded-full bg-black/8 flex items-center justify-center text-ios-secondary">
+          <button
+            type="button"
+            onclick="closeAdminPinModal()"
+            class="ios-spring w-8 h-8 rounded-full bg-black/8 dark:bg-white/10 hover:bg-black/12 flex items-center justify-center text-ios-secondary dark:text-white/70"
+          >
             <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
           </button>
         </div>
 
-        <div id="cameraBox" class="mt-1 rounded-[24px] bg-[#1C1C1E] p-3 overflow-hidden">
-          <div id="qr-reader" class="w-full"></div>
+        <div class="text-center mt-3">
+          <h3 class="text-[18px] font-bold text-black dark:text-white tracking-tight">Akses Admin QR</h3>
+          <p id="adminPinSubtitle" class="text-[12.5px] text-ios-secondary dark:text-white/60 mt-0.5">
+            Masukkan 6 digit PIN pengurus RPL
+          </p>
         </div>
 
-        <div id="singleQrBox" class="hidden mt-1 rounded-[24px] bg-white p-6 flex flex-col items-center justify-center">
-          <div id="singleQrCanvas"></div>
-          <p id="singleQrLabel" class="font-mono text-[14px] font-bold text-black mt-3"></p>
+        <div id="pinDotsContainer" class="flex items-center justify-center gap-3.5 my-5">
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-black/25 dark:border-white/30 transition-all"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-black/25 dark:border-white/30 transition-all"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-black/25 dark:border-white/30 transition-all"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-black/25 dark:border-white/30 transition-all"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-black/25 dark:border-white/30 transition-all"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-black/25 dark:border-white/30 transition-all"></span>
         </div>
 
-        <div class="mt-4">
-          <div class="flex items-center justify-between px-1 mb-2">
-            <span class="text-[11.5px] font-semibold uppercase tracking-wider text-ios-secondary">
-              Pilih Laporan Manual (<span id="reportListCount">0</span>)
-            </span>
-            <input id="searchReportInput" type="text" placeholder="Cari judul/kode..." class="text-[12px] bg-white px-2.5 py-1 rounded-full border border-black/10 focus:outline-none w-36" />
-          </div>
-          <div id="sampleReportsList" class="ios-card overflow-hidden divide-y divide-black/[0.06] max-h-52 overflow-y-auto no-scrollbar"></div>
+        <div class="grid grid-cols-3 gap-2.5 max-w-[280px] mx-auto">
+          <button type="button" onclick="pressPinDigit('1')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">1</button>
+          <button type="button" onclick="pressPinDigit('2')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">2</button>
+          <button type="button" onclick="pressPinDigit('3')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">3</button>
+          <button type="button" onclick="pressPinDigit('4')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">4</button>
+          <button type="button" onclick="pressPinDigit('5')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">5</button>
+          <button type="button" onclick="pressPinDigit('6')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">6</button>
+          <button type="button" onclick="pressPinDigit('7')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">7</button>
+          <button type="button" onclick="pressPinDigit('8')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">8</button>
+          <button type="button" onclick="pressPinDigit('9')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">9</button>
+          <button type="button" onclick="closeAdminPinModal()" class="ios-spring h-14 rounded-2xl text-[13px] font-semibold text-ios-secondary dark:text-white/60">Batal</button>
+          <button type="button" onclick="pressPinDigit('0')" class="ios-spring h-14 rounded-2xl bg-white dark:bg-[#2C2C2E] text-[22px] font-semibold text-black dark:text-white shadow-2xs border border-black/[0.04] dark:border-white/[0.06]">0</button>
+          <button type="button" onclick="backspacePinDigit()" class="ios-spring h-14 rounded-2xl flex items-center justify-center text-black dark:text-white">
+            <i data-lucide="delete" class="w-5 h-5 stroke-[2]"></i>
+          </button>
         </div>
       </div>
     </div>
 
-    <div id="studentPickerModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end justify-center">
-      <div class="w-full max-w-[430px] bg-[#F2F2F7] rounded-t-[32px] pt-2.5 px-5 pb-7 shadow-2xl ios-sheet-enter">
-        <div class="w-9 h-1.5 rounded-full bg-black/20 mx-auto mb-3"></div>
+    <!-- MODAL 1: SCANNER KAMERA & PILIH LAPORAN -->
+    <div id="scannerModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[3px] flex items-end justify-center">
+      <div class="w-full max-w-[430px] bg-[#F2F2F7] dark:bg-[#1C1C1E] rounded-t-[32px] pt-2.5 px-5 pb-7 shadow-2xl ios-sheet-enter max-h-[90vh] overflow-y-auto no-scrollbar border-t border-transparent dark:border-white/10">
+        <div class="w-10 h-1.5 rounded-full bg-black/20 dark:bg-white/20 mx-auto mb-3"></div>
 
         <div class="flex items-center justify-between pb-3">
           <div>
-            <h3 class="text-[18px] font-bold text-black tracking-tight">Pilih Siswa Terdaftar</h3>
-            <p class="text-[12.5px] text-ios-secondary">Ketuk nama siswa untuk mengisi NIS otomatis</p>
+            <h3 id="scannerModalTitle" class="text-[18px] font-bold text-black dark:text-white tracking-tight">Scanner QR Laporan</h3>
+            <p id="scannerModalSubtitle" class="text-[12.5px] text-ios-secondary dark:text-white/60">Arahkan kamera ke stiker QR sampul laporan</p>
           </div>
-          <button type="button" onclick="closeStudentPickerModal()" class="ios-spring w-8 h-8 rounded-full bg-black/8 flex items-center justify-center text-ios-secondary">
+          <button type="button" onclick="closeScannerModal()" class="ios-spring w-8 h-8 rounded-full bg-black/8 dark:bg-white/10 hover:bg-black/12 flex items-center justify-center text-ios-secondary dark:text-white/70">
             <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
           </button>
         </div>
 
-        <input id="searchStudentInput" type="text" placeholder="Cari nama atau NIS siswa..." class="w-full bg-white rounded-[12px] px-3.5 py-2 text-[13.5px] mb-2.5 focus:outline-none" />
+        <div id="cameraBox" class="relative mt-1 rounded-[24px] bg-[#1C1C1E] p-3 overflow-hidden shadow-inner border border-transparent dark:border-white/10">
+          <div id="qr-reader" class="w-full"></div>
+          <div class="pointer-events-none absolute inset-6 border border-white/15 rounded-[16px] overflow-hidden">
+            <span class="absolute top-0 left-0 w-5 h-5 border-t-[3px] border-l-[3px] border-[#0A84FF] rounded-tl-lg"></span>
+            <span class="absolute top-0 right-0 w-5 h-5 border-t-[3px] border-r-[3px] border-[#0A84FF] rounded-tr-lg"></span>
+            <span class="absolute bottom-0 left-0 w-5 h-5 border-b-[3px] border-l-[3px] border-[#0A84FF] rounded-bl-lg"></span>
+            <span class="absolute bottom-0 right-0 w-5 h-5 border-b-[3px] border-r-[3px] border-[#0A84FF] rounded-br-lg"></span>
+            <div class="scan-laser absolute left-3 right-3 h-[2px] bg-gradient-to-r from-transparent via-[#0A84FF] to-transparent shadow-[0_0_8px_#0A84FF]"></div>
+          </div>
+        </div>
 
-        <div id="studentPickerList" class="ios-card overflow-hidden divide-y divide-black/[0.06] max-h-64 overflow-y-auto no-scrollbar"></div>
+        <div id="singleQrBox" class="hidden mt-1 rounded-[24px] bg-white dark:bg-[#2C2C2E] p-6 flex flex-col items-center justify-center border border-black/[0.05] dark:border-white/10 shadow-xs">
+          <div class="p-3 bg-white rounded-2xl border border-black/[0.06]" id="singleQrCanvas"></div>
+          <p id="singleQrLabel" class="font-mono text-[14px] font-bold text-black dark:text-white mt-3 bg-[#F2F2F7] dark:bg-[#1C1C1E] px-3 py-1 rounded-full"></p>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex items-center justify-between gap-2 px-0.5 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ios-secondary dark:text-white/60 shrink-0">
+              Pilih Manual (<span id="reportListCount">0</span>)
+            </span>
+            <div class="relative flex-1 max-w-[190px]">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-ios-gray absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="searchReportInput"
+                type="text"
+                placeholder="Cari judul / kode..."
+                class="w-full text-[12px] bg-white dark:bg-[#2C2C2E] text-black dark:text-white pl-7 pr-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 focus:outline-none focus:border-[#007AFF]"
+              />
+            </div>
+          </div>
+          <div id="sampleReportsList" class="ios-card overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.08] max-h-52 overflow-y-auto no-scrollbar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: DIREKTORI PILIH SISWA -->
+    <div id="studentPickerModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[3px] flex items-end justify-center">
+      <div class="w-full max-w-[430px] bg-[#F2F2F7] dark:bg-[#1C1C1E] rounded-t-[32px] pt-2.5 px-5 pb-7 shadow-2xl ios-sheet-enter max-h-[85vh] flex flex-col border-t border-transparent dark:border-white/10">
+        <div class="w-10 h-1.5 rounded-full bg-black/20 dark:bg-white/20 mx-auto mb-3 shrink-0"></div>
+
+        <div class="flex items-center justify-between pb-3 shrink-0">
+          <div>
+            <h3 class="text-[18px] font-bold text-black dark:text-white tracking-tight">Direktori Siswa</h3>
+            <p class="text-[12.5px] text-ios-secondary dark:text-white/60">Ketuk nama untuk mengisi NIS otomatis</p>
+          </div>
+          <button type="button" onclick="closeStudentPickerModal()" class="ios-spring w-8 h-8 rounded-full bg-black/8 dark:bg-white/10 hover:bg-black/12 flex items-center justify-center text-ios-secondary dark:text-white/70">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
+
+        <div class="relative mb-3 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 text-ios-gray absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="searchStudentInput"
+            type="text"
+            placeholder="Cari nama, kelas, atau NIS siswa..."
+            class="w-full bg-white dark:bg-[#2C2C2E] text-black dark:text-white rounded-[13px] pl-9 pr-3.5 py-2.5 text-[13.5px] border border-black/[0.06] dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#007AFF]/35"
+          />
+        </div>
+
+        <div id="studentPickerList" class="ios-card overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.08] max-h-64 overflow-y-auto no-scrollbar"></div>
       </div>
     </div>
 
   </div>
+
+  <!-- SCRIPT TEMA GELAP/TERANG & PROTEKSI PIN ADMIN -->
+  <script>
+    function toggleThemeMode() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle("dark");
+      localStorage.setItem("replikas_theme", isDark ? "dark" : "light");
+
+      const toast = document.getElementById("statusToast");
+      const toastText = document.getElementById("toastText");
+      if (toast && toastText) {
+        toastText.textContent = isDark ? "Mode Gelap Aktif" : "Mode Terang Aktif";
+        toast.classList.remove("opacity-0", "-translate-y-2");
+        clearTimeout(window._themeToastTimer);
+        window._themeToastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "-translate-y-2");
+        }, 1600);
+      }
+    }
+
+    const ADMIN_PIN = "123456";
+    const ADMIN_SESSION_KEY = "replikas_admin_unlocked";
+    let currentPinBuffer = "";
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+    }
+
+    function updateAdminLockBadge() {
+      const indicator = document.getElementById("adminLockIndicator");
+      if (!indicator) return;
+      if (isAdminUnlocked()) {
+        indicator.classList.add("hidden");
+      } else {
+        indicator.classList.remove("hidden");
+      }
+    }
+
+    function renderPinDots() {
+      const dots = document.querySelectorAll("#pinDotsContainer .pin-dot");
+      dots.forEach((dot, idx) => {
+        if (idx < currentPinBuffer.length) {
+          dot.classList.add("bg-[#007AFF]", "border-[#007AFF]", "scale-110");
+          dot.classList.remove("border-black/25", "dark:border-white/30");
+        } else {
+          dot.classList.remove("bg-[#007AFF]", "border-[#007AFF]", "scale-110");
+          dot.classList.add("border-black/25", "dark:border-white/30");
+        }
+      });
+    }
+
+    function openAdminPinModal() {
+      currentPinBuffer = "";
+      renderPinDots();
+      const subtitle = document.getElementById("adminPinSubtitle");
+      subtitle.textContent = "Masukkan 6 digit PIN pengurus RPL";
+      subtitle.classList.remove("text-[#FF3B30]", "font-semibold");
+      subtitle.classList.add("text-ios-secondary", "dark:text-white/60");
+      document.getElementById("adminPinModal").classList.remove("hidden");
+    }
+
+    function closeAdminPinModal() {
+      currentPinBuffer = "";
+      document.getElementById("adminPinModal").classList.add("hidden");
+    }
+
+    function pressPinDigit(digit) {
+      if (currentPinBuffer.length >= 6) return;
+      currentPinBuffer += digit;
+      renderPinDots();
+
+      if (currentPinBuffer.length === 6) {
+        if (currentPinBuffer === ADMIN_PIN) {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+          updateAdminLockBadge();
+          closeAdminPinModal();
+          if (typeof window._originalSwitchTab === "function") {
+            window._originalSwitchTab("bantuan");
+          }
+        } else {
+          const container = document.getElementById("pinDotsContainer");
+          const subtitle = document.getElementById("adminPinSubtitle");
+          container.classList.add("pin-shake");
+          subtitle.textContent = "PIN salah, silakan coba lagi";
+          subtitle.classList.remove("text-ios-secondary", "dark:text-white/60");
+          subtitle.classList.add("text-[#FF3B30]", "font-semibold");
+          setTimeout(() => {
+            container.classList.remove("pin-shake");
+            currentPinBuffer = "";
+            renderPinDots();
+          }, 420);
+        }
+      }
+    }
+
+    function backspacePinDigit() {
+      if (currentPinBuffer.length === 0) return;
+      currentPinBuffer = currentPinBuffer.slice(0, -1);
+      renderPinDots();
+    }
+
+    function lockAdminSession() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      updateAdminLockBadge();
+      if (typeof window._originalSwitchTab === "function") {
+        window._originalSwitchTab("saya");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateAdminLockBadge();
+      if (typeof window.switchTab === "function") {
+        window._originalSwitchTab = window.switchTab;
+        window.switchTab = function(tabName) {
+          if (tabName === "bantuan" && !isAdminUnlocked()) {
+            openAdminPinModal();
+            return;
+          }
+          window._originalSwitchTab(tabName);
+        };
+      }
+    });
+  </script>
 
   <script type="module" src="./app.js"></script>
 </body>
