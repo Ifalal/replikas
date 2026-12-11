@@ -1,42 +1,34 @@
-# REPLIKAS — Sistem Peminjaman Laporan Project Work (SIM-RPL)
+<div align="center">
 
-![Status](https://img.shields.io/badge/Status-Beta%20v0.9-orange?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-Mobile--First%20Web%20App-007AFF?style=flat-square)
-![Stack](https://img.shields.io/badge/Tech-TailwindCSS%20%7C%20Firebase%20%7C%20SheetJS-1C1C1E?style=flat-square)
+# REPLIKAS
+### Sistem Peminjaman Laporan Project Work (SIM-RPL)
 
-**REPLIKAS** adalah aplikasi web *mobile-first* bergaya antarmuka iOS untuk mengelola sirkulasi peminjaman dan pengembalian **Laporan Hardcover Project Work** jurusan Rekayasa Perangkat Lunak (RPL / PPLG) secara *real-time* menggunakan pemindaian QR Code.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-007AFF?style=for-the-badge&logo=github&logoColor=white)](https://ifalal.github.io/replikas/)
+![Status](https://img.shields.io/badge/Status-Beta_v0.9-FF9500?style=for-the-badge)
+![Platform](https://img.shields.io/badge/UI-Mobile--First_iOS_Style-1C1C1E?style=for-the-badge&logo=apple&logoColor=white)
 
-> **Catatan Versi Beta:**
-> Proyek ini saat ini berada dalam tahap **Beta (Uji Coba Terbatas)**. Fitur inti sirkulasi peminjaman, pemindaian QR, impor data Excel, dan proteksi admin sudah dapat digunakan, namun beberapa aspek keamanan tingkat lanjut dan pelaporan masih terus dikembangkan.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase_Firestore-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![SheetJS](https://img.shields.io/badge/SheetJS_XLSX-217346?style=flat-square&logo=microsoft-excel&logoColor=white)
 
----
+**REPLIKAS** adalah aplikasi web *mobile-first* bergaya antarmuka iOS untuk mendigitalisasi sirkulasi peminjaman dan pengembalian **Laporan Hardcover Project Work** jurusan Rekayasa Perangkat Lunak (RPL / PPLG) secara *real-time* menggunakan pemindaian QR Code per berkas.
 
-## Fitur Utama (Versi Beta)
+[Buka Aplikasi](https://ifalal.github.io/replikas/) · [Laporkan Bug](https://github.com/Ifalal/replikas/issues) · [Struktur Proyek](#struktur-proyek)
 
-- **Scan QR Kamera & Pemilih Manual:** Memindai kode QR pada sampul laporan secara langsung menggunakan kamera perangkat (`html5-qrcode`) atau memilih berkas secara manual melalui pencarian cepat.
-- **Transaksi Peminjaman & Pengembalian Cepat:** Pencatatan otomatis berdasarkan Nomor Induk Siswa (NIS), lengkap dengan direktori siswa terdaftar, input identitas peminjam baru, serta estimasi batas waktu pengembalian (**7 Hari Kerja**).
-- **Sinkronisasi Real-Time:** Terintegrasi dengan Firebase untuk memperbarui status ketersediaan laporan (*Tersedia* / *Dipinjam*), daftar pinjaman aktif, dan riwayat aktivitas setiap berkas secara langsung.
-- **Admin QR & Impor Excel (`.xlsx` / `.xls`):** Mengimpor data rekap pengumpulan Project Work (`DATA_PENGUMPULAN_PW.xlsx`) menggunakan **SheetJS**, menghasilkan kode QR otomatis untuk tiap laporan, dan mencetak stiker QR siap tempel.
-- **Proteksi PIN Admin:** Akses ke tab **Admin QR** dilindungi oleh kunci layar PIN 6 digit dengan sesi berbasis `sessionStorage`.
-- **Mode Terang & Mode Gelap (iOS Theme):** Mendukung pergantian tema *Light Mode* dan *Dark Mode* secara instan dengan penyimpanan preferensi lokal (`localStorage`).
-
----
-
-## Teknologi yang Digunakan
-
-- **Frontend:** HTML5, Vanilla JavaScript (ES Modules), Tailwind CSS (CDN)
-- **Ikon & Tipografi:** Lucide Icons, Inter, JetBrains Mono
-- **Integrasi & Pustaka:**
-  - `Firebase` — Database & sinkronisasi status peminjaman *real-time*
-  - `html5-qrcode` — Pemindaian QR Code melalui kamera browser
-  - `QRCode.js` — Pembuatan stiker QR Code satuan maupun massal
-  - `SheetJS (xlsx)` — Pembacaan dan impor dataset dari file Excel
+</div>
 
 ---
 
-## Struktur Proyek
+> **Status Pengembangan (Beta v0.9)**
+> Sistem ini berada dalam tahap **uji coba terbatas (Beta)**. Seluruh fitur inti—pemindaian QR via kamera, sinkronisasi status *real-time*, impor dataset Excel, cetak massal stiker QR, dan proteksi PIN admin—sudah beroperasi penuh, sementara modul pelaporan ekspor dan keamanan tingkat lanjut masih terus disempurnakan.
+
+---
+
+## Mengapa REPLIKAS?
+
+Pencatatan peminjaman laporan Project Work secara manual di buku tulis sering menimbulkan masalah buku hilang tanpa jejak, antrean lama, dan rekap data yang berantakan. **REPLIKAS** mengubah proses tersebut menjadi hitungan detik:
 
 ```text
-├── index.html      # Antarmuka utama, modal scanner, PIN admin, dan pengatur tema
-├── app.js          # Logika Firebase, pemrosesan Excel, transaksi peminjaman, & state UI
-└── README.md       # Dokumentasi proyek
+[Scan QR Sampul Buku] ──▶ [Validasi NIS Otomatis] ──▶ [Status Real-Time Terupdate]
